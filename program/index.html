@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Program Builder | The Skinny Fat Fix</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #fafaf6; --bg-card: #f4f2ec; --ink: #0d0c0a; --ink-soft: #2d2a24; --ink-muted: #7a7568;
+      --ink-faint: #b3aea1; --hairline: #e2dccf; --accent: #b5482f;
+      --display: 'Geist', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+      --body: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    }
+    html { -webkit-font-smoothing: antialiased; }
+    body { background: var(--bg); color: var(--ink-soft); font-family: var(--body); font-size: 16px; line-height: 1.6; }
+    .wrap { max-width: 680px; margin: 0 auto; padding: 32px 20px 64px; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+    .mark { font-family: var(--display); font-weight: 800; font-size: 26px; color: var(--ink); letter-spacing: -.04em; text-decoration: none; }
+    .back { font-size: 13px; color: var(--ink-muted); text-decoration: none; }
+    .eyebrow { font-family: var(--display); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); text-align: center; }
+    h1 { font-family: var(--display); font-weight: 800; color: var(--ink); font-size: clamp(32px, 7vw, 44px); line-height: 1.02; letter-spacing: -.03em; text-align: center; margin: 10px 0 14px; }
+    h1 span { color: var(--accent); }
+    .lead { text-align: center; max-width: 520px; margin: 0 auto 32px; }
+    .card { background: var(--bg-card); border: 1px solid var(--hairline); border-radius: 16px; padding: 22px; margin-bottom: 16px; }
+    .tag { display: block; font-family: var(--display); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+    label, .q { display: block; font-family: var(--display); font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-muted); margin: 18px 0 8px; }
+    .q:first-of-type { margin-top: 0; }
+    .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .opt { text-align: left; background: #fff; border: 1px solid var(--hairline); border-radius: 12px; padding: 12px 14px; cursor: pointer; font: inherit; color: var(--ink-soft); }
+    .opt b { display: block; font-family: var(--display); font-weight: 700; color: var(--ink); font-size: 15px; }
+    .opt small { font-size: 12.5px; color: var(--ink-muted); line-height: 1.35; display: block; margin-top: 2px; }
+    .opt.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+    .seg { display: flex; background: #fff; border: 1px solid var(--hairline); border-radius: 999px; padding: 4px; gap: 4px; }
+    .seg button { flex: 1; border: 0; background: none; font: 600 14px var(--display); color: var(--ink-muted); padding: 9px 12px; border-radius: 999px; cursor: pointer; }
+    .seg button.on { background: var(--ink); color: var(--bg); }
+    .hidden { display: none !important; }
+    .btn { display: block; width: 100%; background: var(--ink); color: var(--bg); border: 0; border-radius: 999px; font: 600 16px var(--display); padding: 16px; cursor: pointer; margin-top: 22px; }
+    .sched { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 4px; }
+    .sched div { text-align: center; border-radius: 10px; padding: 8px 2px; background: #fff; border: 1px solid var(--hairline); font-family: var(--display); font-size: 11px; color: var(--ink-faint); }
+    .sched div b { display: block; font-size: 13px; color: var(--ink-muted); }
+    .sched div.u, .sched div.l { background: var(--ink); border-color: var(--ink); color: var(--ink-faint); }
+    .sched div.u b, .sched div.l b { color: #fff; }
+    .day { background: #fff; border: 1px solid var(--hairline); border-radius: 16px; margin-bottom: 16px; overflow: hidden; }
+    .day h2 { font-family: var(--display); font-weight: 800; font-size: 22px; color: var(--ink); letter-spacing: -.02em; padding: 18px 20px 4px; }
+    .day h2 span { color: var(--accent); }
+    .day .sub { padding: 0 20px 12px; font-size: 13.5px; color: var(--ink-muted); border-bottom: 1px solid var(--hairline); }
+    .ex { padding: 14px 20px; border-bottom: 1px solid var(--hairline); }
+    .ex:last-child { border-bottom: 0; }
+    .ex-top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+    .ex-name { font-family: var(--display); font-weight: 700; color: var(--ink); font-size: 16px; }
+    .ex-name i { font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: .1em; color: var(--accent); margin-left: 6px; vertical-align: 2px; }
+    .ex-rx { font-family: var(--display); font-weight: 600; font-size: 13px; color: var(--ink-soft); white-space: nowrap; }
+    .ex-note { font-size: 13px; color: var(--ink-muted); margin-top: 3px; }
+    .log { display: flex; gap: 6px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+    .log input { width: 84px; font: 600 15px var(--display); color: var(--ink); background: var(--bg); border: 1px solid var(--hairline); border-radius: 10px; padding: 8px 10px; }
+    .log span { font-size: 12px; color: var(--ink-muted); }
+    .next { font-size: 13px; color: var(--ink); font-weight: 600; margin-top: 6px; }
+    .next.up { color: var(--accent); }
+    ul.rules { list-style: none; } ul.rules li { padding: 9px 0; border-bottom: 1px solid var(--hairline); font-size: 15px; }
+    ul.rules li:last-child { border-bottom: 0; } ul.rules b { color: var(--ink); }
+    .actions { display: flex; gap: 8px; margin-bottom: 16px; }
+    .actions button { flex: 1; background: #fff; border: 1px solid var(--hairline); border-radius: 999px; font: 600 14px var(--display); color: var(--ink); padding: 12px; cursor: pointer; }
+    footer { text-align: center; font-size: 12px; color: var(--ink-muted); margin-top: 28px; }
+    @media (max-width: 480px) { .opts { grid-template-columns: 1fr; } }
+    @media print {
+      header, #setup, .actions, .log, .next, footer { display: none !important; }
+      body { background: #fff; } .day, .card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header><a class="mark" href="https://notmattgraham.com/skinnyfat/">M</a><a class="back" href="https://notmattgraham.com/skinnyfat/">The Skinny Fat Fix</a></header>
+
+  <div class="eyebrow">The Skinny Fat Fix</div>
+  <h1>Program <span>builder</span></h1>
+  <p class="lead">Tell me what you've got. You'll get your lifting program built on the rules in the guide: compound lifts first, 6 to 10 reps, every working set to failure, stronger every week.</p>
+
+  <div class="card" id="setup">
+    <span class="tag">your setup</span>
+    <span class="q">Where do you train?</span>
+    <div class="opts" id="equip">
+      <button class="opt" data-v="gym"><b>Commercial gym</b><small>Barbells, racks, machines, cables, dumbbells</small></button>
+      <button class="opt" data-v="home"><b>Home gym</b><small>Barbell, rack, bench, plates</small></button>
+      <button class="opt" data-v="db"><b>Dumbbells</b><small>A set of dumbbells and a bench</small></button>
+      <button class="opt" data-v="bw"><b>Bodyweight</b><small>Just you, the floor and a couple of chairs</small></button>
+    </div>
+
+    <div id="barq">
+      <span class="q">Do you have a pull-up bar?</span>
+      <div class="seg" id="bar"><button data-v="yes">Yes</button><button data-v="no">No</button></div>
+    </div>
+
+    <div id="spotq">
+      <span class="q">Do you train with a spotter?</span>
+      <div class="seg" id="spot"><button data-v="yes">Yes</button><button data-v="no">No, I train alone</button></div>
+    </div>
+
+    <span class="q">Lifting days per week</span>
+    <div class="seg" id="days"><button data-v="2">2 days</button><button data-v="3">3 days</button></div>
+
+    <button class="btn" id="go">Build my program</button>
+  </div>
+
+  <div id="out" class="hidden">
+    <div class="card">
+      <span class="tag">your week</span>
+      <div class="sched" id="sched"></div>
+      <p style="font-size:13.5px;margin-top:12px" id="schednote"></p>
+    </div>
+
+    <div id="daysout"></div>
+
+    <div class="card">
+      <span class="tag">how to run it</span>
+      <ul class="rules">
+        <li><b>Warm up:</b> 5–10 minutes easy cardio, then no more than 2 light sets of your first lift. Loose, not sweaty.</li>
+        <li><b>Order:</b> do the lifts top to bottom. The big compound lifts come first, while you're freshest.</li>
+        <li><b>Effort:</b> 1–2 working sets per lift, each one to failure: the weight will not move no matter how hard you try.</li>
+        <li><b>Big lifts 6–10 reps.</b> Stuck under 6? Same weight until you hit 10. Hit 10? Add weight and start back at 6.</li>
+        <li><b>Accessories 8–15 reps</b>, same idea.</li>
+        <li><b>Log every set.</b> Beat last week by a rep or a few pounds. Then get out.</li>
+      </ul>
+    </div>
+
+    <div class="actions"><button id="print">Save as PDF</button><button id="redo">Change setup</button></div>
+  </div>
+
+  <footer>Form first. If you don't know a lift, search it on YouTube before you load it.</footer>
+</div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var st = { equip: 'gym', bar: 'yes', spot: 'no', days: '3' };
+  var LOG = {};
+  try { var sv = JSON.parse(localStorage.getItem('sff-prog') || '{}'); Object.assign(st, sv.st || {}); LOG = sv.log || {}; } catch (e) {}
+  function save() { try { localStorage.setItem('sff-prog', JSON.stringify({ st: st, log: LOG, built: !$('out').classList.contains('hidden') })); } catch (e) {} }
+
+  // k: true = key compound lift (6-10), false = accessory. step: suggested jump once you hit the top of the range.
+  function X(name, k, note, step, reps) { return { n: name, k: k, note: note || '', step: step, reps: reps || (k ? '6–10' : '8–12') }; }
+  var BIG = 'big', SMALL = 'small', BW = 'bw';
+
+  function build() {
+    var e = st.equip, bar = st.bar === 'yes', alone = st.spot === 'no';
+    var up = [], lo = [];
+    if (e === 'gym') {
+      up = [
+        alone ? X('Dumbbell bench press', true, 'Training alone, so dumbbells: you can drop them safely at failure.', SMALL)
+              : X('Flat barbell bench press', true, 'Have your spotter ready for the failure rep.', BIG),
+        X('Weighted pull-ups', true, 'Can\'t do 6 bodyweight pull-ups yet? Lat pulldown until you can.', SMALL),
+        X('Incline dumbbell press', true, 'Upper chest.', SMALL),
+        X('Seated cable row', true, '', SMALL),
+        X('Standing overhead press', true, alone ? 'Use dumbbells if you\'re going to true failure alone.' : '', SMALL),
+        X('Weighted dips', true, '', SMALL),
+        X('Barbell curl', false, '', SMALL),
+        X('Hammer curl', false, '', SMALL),
+        X('Skull crushers', false, '', SMALL)
+      ];
+      lo = [
+        alone ? X('Hack squat', true, 'Training alone, so the hack squat instead of a back squat taken to failure.', BIG)
+              : X('Barbell back squat', true, 'Spotter behind you on the failure rep.', BIG),
+        X('Romanian deadlift', true, 'Hamstrings and glutes. Stop each rep before your lower back rounds.', BIG),
+        X('Leg press', true, '', BIG),
+        X('Bulgarian split squat', true, 'Dumbbells in each hand. Count reps per leg.', SMALL),
+        X('Leg curl', false, '', SMALL),
+        X('Leg extension', false, '', SMALL),
+        X('Calf raise', false, '', SMALL, '10–15'),
+        X('Hanging leg raise', false, 'Add an ankle weight once 15 is easy.', BW, '10–15')
+      ];
+    } else if (e === 'home') {
+      up = [
+        X('Flat barbell bench press', true, alone ? 'Set the safety arms just below your chest before every set. Never bench to failure without them.' : 'Spotter ready for the failure rep.', BIG),
+        bar ? X('Pull-ups', true, 'Add weight (a backpack or belt) once you hit 10.', SMALL) : X('Barbell bent over row', true, '', BIG),
+        X('Incline barbell press', true, 'Set the bench to about 30 degrees. Same safety rules as the bench press.', BIG),
+        X('Standing overhead press', true, '', SMALL),
+        bar ? X('Barbell bent over row', true, '', BIG) : X('Pendlay row', true, 'Each rep starts dead on the floor.', BIG),
+        X('Barbell curl', false, '', SMALL),
+        X('Skull crushers', false, '', SMALL)
+      ];
+      lo = [
+        X('Barbell back squat', true, alone ? 'Squat inside the rack with the safety arms set just below your bottom position.' : 'Spotter behind you on the failure rep.', BIG),
+        X('Romanian deadlift', true, 'Stop each rep before your lower back rounds.', BIG),
+        X('Barbell reverse lunge', true, 'Count reps per leg.', SMALL),
+        X('Hip thrust', true, 'Shoulders on the bench, bar across your hips.', BIG),
+        X('Standing calf raise', false, 'Bar on your back, toes on a plate.', SMALL, '10–15'),
+        bar ? X('Hanging leg raise', false, '', BW, '10–15') : X('Lying leg raise', false, '', BW, '10–15')
+      ];
+    } else if (e === 'db') {
+      up = [
+        X('Dumbbell bench press', true, '', SMALL),
+        bar ? X('Pull-ups', true, 'Hold a dumbbell between your feet once you hit 10.', SMALL) : X('One-arm dumbbell row', true, 'Count reps per arm.', SMALL),
+        X('Incline dumbbell press', true, '', SMALL),
+        X('Seated dumbbell overhead press', true, '', SMALL),
+        bar ? X('One-arm dumbbell row', true, 'Count reps per arm.', SMALL) : X('Dumbbell pullover', true, 'Lats. Long arc, slow on the way down.', SMALL),
+        X('Dumbbell curl', false, '', SMALL),
+        X('Hammer curl', false, '', SMALL),
+        X('Overhead dumbbell extension', false, '', SMALL)
+      ];
+      lo = [
+        X('Bulgarian split squat', true, 'Your main leg lift with dumbbells. Count reps per leg.', SMALL),
+        X('Dumbbell Romanian deadlift', true, '', SMALL),
+        X('Goblet squat', true, 'Once the heaviest dumbbell gets you past 10, pause 2 seconds at the bottom of every rep.', SMALL),
+        X('Dumbbell reverse lunge', true, 'Count reps per leg.', SMALL),
+        X('Single-leg calf raise', false, 'Dumbbell in one hand.', SMALL, '10–15'),
+        bar ? X('Hanging leg raise', false, '', BW, '10–15') : X('Lying leg raise', false, '', BW, '10–15')
+      ];
+    } else {
+      up = [
+        X('Push-ups', true, 'Over 10? Move to feet elevated, then deficit, then a loaded backpack.', BW),
+        bar ? X('Pull-ups', true, 'Can\'t do 6? Do negatives: jump up, lower for 5 seconds. Over 10? Wear a backpack.', BW)
+            : X('Inverted rows', true, 'Under a sturdy table. Feet further out makes it harder.', BW),
+        X('Dips', true, 'Between two sturdy chairs or on parallel bars. Over 10? Backpack.', BW),
+        X('Pike push-ups', true, 'Shoulders. Over 10? Feet on a chair.', BW),
+        bar ? X('Chin-ups', false, 'Palms facing you: biceps.', BW) : X('Towel rows', false, 'Towel around a door handle, lean back, pull. Biceps and back.', BW),
+        X('Diamond push-ups', false, 'Triceps.', BW)
+      ];
+      lo = [
+        X('Bulgarian split squat', true, 'Back foot on a chair. Over 10 per leg? Wear a loaded backpack.', BW),
+        X('Single-leg Romanian deadlift', true, 'Slow. Over 10 per leg? Hold a full backpack.', BW),
+        X('Sliding leg curl', true, 'Lying on your back, heels on a towel on a smooth floor.', BW),
+        X('Step-ups', true, 'Onto a sturdy chair. Count reps per leg.', BW),
+        X('Single-leg calf raise', false, 'On a step.', BW, '10–15'),
+        bar ? X('Hanging leg raise', false, '', BW, '10–15') : X('Lying leg raise', false, '', BW, '10–15')
+      ];
+    }
+    return { up: up, lo: lo };
+  }
+
+  function nextFor(ex, w, r) {
+    r = parseInt(r, 10); w = parseFloat(w);
+    if (isNaN(r)) return { t: '', up: false };
+    var top = parseInt(ex.reps.split('–')[1], 10), bottom = parseInt(ex.reps, 10);
+    if (r >= top) {
+      if (ex.step === BW) return { t: 'Hit ' + top + '. Next time: make it harder (harder variation or added weight) and start back at ' + bottom + '.', up: true };
+      var jump = isNaN(w) ? null : (ex.step === BIG ? Math.max(10, Math.round(w * 0.1 / 5) * 5) : Math.max(5, Math.round(w * 0.05 / 2.5) * 2.5));
+      return { t: 'Hit ' + top + '. Next time: ' + (jump ? (w + jump) + ' (+' + jump + ')' : 'add weight') + ', aim for ' + bottom + '+ reps.', up: true };
+    }
+    if (r < bottom) return { t: 'Under ' + bottom + '. Too heavy: drop the weight a little next time so you land in ' + ex.reps + '.', up: false };
+    return { t: 'Same ' + (isNaN(w) ? 'weight' : w) + ' next time. Beat ' + r + ' reps.', up: false };
+  }
+
+  function exHTML(ex, day, i) {
+    var id = day + i, L = LOG[id] || {};
+    var nx = nextFor(ex, L.w, L.r);
+    return '<div class="ex"><div class="ex-top"><div class="ex-name">' + ex.n + (ex.k ? '<i>KEY LIFT</i>' : '') + '</div>' +
+      '<div class="ex-rx">1–2 sets × ' + ex.reps + '</div></div>' +
+      (ex.note ? '<div class="ex-note">' + ex.note + '</div>' : '') +
+      '<div class="log"><input inputmode="decimal" placeholder="' + (ex.step === BW ? 'added lbs' : 'lbs') + '" data-id="' + id + '" data-f="w" value="' + (L.w || '') + '">' +
+      '<input inputmode="numeric" placeholder="reps" data-id="' + id + '" data-f="r" value="' + (L.r || '') + '"><span>last set</span></div>' +
+      '<div class="next' + (nx.up ? ' up' : '') + '" id="n-' + id + '">' + nx.t + '</div></div>';
+  }
+
+  function render() {
+    var p = build();
+    var D = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    var plan = st.days === '2' ? ['u', '', '', 'l', '', '', ''] : ['u', '', 'l', '', 'u', '', ''];
+    $('sched').innerHTML = D.map(function (d, i) {
+      var c = plan[i]; return '<div class="' + c + '"><b>' + d + '</b>' + (c === 'u' ? 'Upper' : c === 'l' ? 'Lower' : 'Rest') + '</div>';
+    }).join('');
+    $('schednote').textContent = st.days === '2'
+      ? 'Upper, then lower, with a few days to recover between. Any two days work as long as they\'re spread out.'
+      : 'Alternate them: upper, lower, upper this week, then lower, upper, lower next week. Never two lifting days in a row.';
+    var mins = st.equip === 'bw' ? '30–40' : '40–45';
+    $('daysout').innerHTML =
+      '<div class="day"><h2>Day 1: <span>Upper body</span></h2><div class="sub">Chest, back, shoulders, arms. About ' + mins + ' minutes.</div>' + p.up.map(function (x, i) { return exHTML(x, 'u', i); }).join('') + '</div>' +
+      '<div class="day"><h2>Day 2: <span>Lower body &amp; abs</span></h2><div class="sub">Quads, hamstrings, glutes, calves, abs. About ' + mins + ' minutes.</div>' + p.lo.map(function (x, i) { return exHTML(x, 'l', i); }).join('') + '</div>';
+    $('daysout').querySelectorAll('input').forEach(function (inp) {
+      inp.addEventListener('input', function () {
+        var id = inp.dataset.id; LOG[id] = LOG[id] || {}; LOG[id][inp.dataset.f] = inp.value;
+        var day = id[0], i = parseInt(id.slice(1), 10), ex = (day === 'u' ? p.up : p.lo)[i];
+        var nx = nextFor(ex, LOG[id].w, LOG[id].r), el = $('n-' + id);
+        el.textContent = nx.t; el.className = 'next' + (nx.up ? ' up' : '');
+        save();
+      });
+    });
+    $('out').classList.remove('hidden');
+    save();
+  }
+
+  function seg(id, key, cls) {
+    $(id).querySelectorAll('button').forEach(function (b) {
+      b.classList.toggle('on', b.dataset.v === st[key]);
+      b.onclick = function () {
+        if (key === 'equip' && st.equip !== b.dataset.v) LOG = {};
+        st[key] = b.dataset.v; seg(id, key); vis(); if (!$('out').classList.contains('hidden')) render();
+      };
+    });
+  }
+  function vis() {
+    $('barq').classList.toggle('hidden', st.equip === 'gym');
+    $('spotq').classList.toggle('hidden', st.equip === 'db' || st.equip === 'bw');
+  }
+  seg('equip', 'equip'); seg('bar', 'bar'); seg('spot', 'spot'); seg('days', 'days'); vis();
+  $('go').onclick = function () { render(); $('out').scrollIntoView({ behavior: 'smooth' }); };
+  $('print').onclick = function () { window.print(); };
+  $('redo').onclick = function () { $('setup').scrollIntoView({ behavior: 'smooth' }); };
+  try { if (JSON.parse(localStorage.getItem('sff-prog') || '{}').built) render(); } catch (e) {}
+})();
+</script>
+</body>
+</html>
