@@ -155,30 +155,24 @@
       text-align: center;
     }
 
-    /* ── VSL ── */
-    .vsl-frame {
+    /* ── STATIC BEFORE/AFTER (hero visual) ── */
+    .transformation {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      max-width: 560px;
+      margin: 8px auto 0;
+    }
+    .ba-img {
       position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: var(--ink);
-      border-radius: 10px;
+      aspect-ratio: 3 / 4;
       overflow: hidden;
+      background: var(--bg-card);
       border: 1px solid var(--hairline);
+      border-radius: 14px;
+      box-shadow: 0 24px 60px -26px rgba(13,12,10,0.35), 0 3px 12px -4px rgba(13,12,10,0.14);
     }
-    .vsl-frame video {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
-      background: var(--ink);
-    }
-    .vsl-frame.vertical {
-      aspect-ratio: 9 / 16;
-      max-width: 340px;
-      margin: 0 auto;
-      border-radius: 16px;
-      box-shadow: 0 24px 60px -24px rgba(13,12,10,0.4), 0 4px 14px -4px rgba(13,12,10,0.18);
-    }
+    .ba-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     /* ── BEFORE CLIP / PROOF ── */
     .before-clip { margin-top: 0; margin-bottom: 0; text-align: center; }
@@ -233,6 +227,8 @@
     }
     .ba-label-before { left: 14px; }
     .ba-label-after  { right: 14px; background: var(--accent); }
+    .ba-img .ba-label { left: 14px; }
+    .ba-img .ba-label.after { left: auto; right: 14px; background: var(--accent); }
     .ba-slider-handle {
       position: absolute; top: 0; bottom: 0; left: 50%; width: 0;
       transform: translateX(-50%); pointer-events: none; z-index: 4; will-change: left;
@@ -625,32 +621,16 @@
       <h1>Get rid of the <span style="color: var(--accent);">skinny fat</span> body without bulking or <span style="color: var(--accent);">crash dieting</span></h1>
     </div>
 
-    <div class="ba-slider" id="baSlider" role="img" aria-label="Drag to compare before and after">
-      <div class="ba-slider-img">
-        <picture>
-          <source srcset="drag-before.webp" type="image/webp">
-          <img src="drag-before.jpg" alt="Before: skinny fat era" draggable="false" />
-        </picture>
+    <div class="transformation">
+      <div class="ba-img">
+        <img src="before.jpeg" alt="Before: skinny fat physique" loading="eager" />
+        <span class="ba-label">Before</span>
       </div>
-      <div class="ba-slider-img ba-slider-after" id="baSliderAfter">
-        <picture>
-          <source srcset="drag-after.webp" type="image/webp">
-          <img src="drag-after.jpg" alt="After: result of the protocol" draggable="false" />
-        </picture>
-      </div>
-      <span class="ba-label ba-label-before">Before</span>
-      <span class="ba-label ba-label-after">After</span>
-      <div class="ba-slider-handle" id="baSliderHandle" aria-hidden="true">
-        <span class="ba-slider-handle-line"></span>
-        <span class="ba-slider-handle-circle">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
-            <polyline points="15 18 9 12 15 6"/>
-            <polyline points="9 18 15 12 9 6" transform="translate(6 0)"/>
-          </svg>
-        </span>
+      <div class="ba-img">
+        <img src="after.jpeg" alt="After: the result of The Skinny Fat Fix" loading="eager" />
+        <span class="ba-label after">After</span>
       </div>
     </div>
-    <p class="ba-slider-hint">Drag to compare</p>
 
     <div class="hero hero-after-vsl">
       <p class="lead lead-big">
@@ -669,14 +649,34 @@
 
     <!-- ── PROOF / STORY ── -->
     <section>
-      <div class="section-label">Watch first</div>
       <div class="before-clip">
         <p class="before-clip-title">This was me. I fixed it.</p>
-        <div class="vsl-frame vertical">
-          <video controls playsinline preload="metadata" poster="skinny-fat-fix-intro-poster.jpg">
-            <source src="skinny-fat-fix-intro.mp4" type="video/mp4">
-          </video>
+        <div class="ba-slider" id="baSlider" role="img" aria-label="Drag to compare before and after">
+          <div class="ba-slider-img">
+            <picture>
+              <source srcset="drag-before.webp" type="image/webp">
+              <img src="drag-before.jpg" alt="Before: skinny fat era" draggable="false" />
+            </picture>
+          </div>
+          <div class="ba-slider-img ba-slider-after" id="baSliderAfter">
+            <picture>
+              <source srcset="drag-after.webp" type="image/webp">
+              <img src="drag-after.jpg" alt="After: result of the protocol" draggable="false" />
+            </picture>
+          </div>
+          <span class="ba-label ba-label-before">Before</span>
+          <span class="ba-label ba-label-after">After</span>
+          <div class="ba-slider-handle" id="baSliderHandle" aria-hidden="true">
+            <span class="ba-slider-handle-line"></span>
+            <span class="ba-slider-handle-circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+                <polyline points="15 18 9 12 15 6"/>
+                <polyline points="9 18 15 12 9 6" transform="translate(6 0)"/>
+              </svg>
+            </span>
+          </div>
         </div>
+        <p class="ba-slider-hint">Drag to compare</p>
       </div>
 
       <div class="story-prose">
