@@ -606,6 +606,12 @@
       .peek-pages .pg { scroll-snap-align: center; }
       .peek-pages .pg:nth-child(1), .peek-pages .pg:nth-child(2), .peek-pages .pg:nth-child(3) { transform: none; }
     }
+    /* ── ONE-TIME PRICE ── */
+    .once { margin: 32px auto 0; max-width: 520px; text-align: center; border: 1px solid var(--hairline); background: var(--bg-card); border-radius: 18px; padding: 28px 24px; }
+    .once-price { font-family: var(--display); font-weight: 800; font-size: clamp(44px, 8vw, 60px); letter-spacing: -.03em; color: var(--ink); line-height: 1; }
+    .once-price span { display: block; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-top: 10px; }
+    .once-line { font-family: var(--display); font-weight: 700; font-size: 18px; color: var(--ink); margin-top: 16px; }
+    .once-sub { font-size: 15px; color: var(--ink-soft); margin-top: 4px; }
   </style>
 
   <!-- Mouseflow: session recordings + heatmaps -->
@@ -714,11 +720,31 @@
       </div>
     </section>
 
-    <!-- ── CALLOUT ── -->
+    <!-- ── WHAT'S INSIDE ── -->
     <section>
-      <div class="callout">
-        <span class="callout-tag">the real problem</span>
-        <p>This isn't another <span class="strike">cut</span> or another <span class="strike">bulk</span>. Those are built for bodies that aren't yours. Skinny fat needs a <strong>recomp</strong> &mdash; lose fat and build muscle at the same time, in the right order.</p>
+      <div class="section-label">What's inside</div>
+      <h2 class="inside-h">Three tools. <span style="color:var(--accent)">One price.</span></h2>
+      <div class="rules-list" style="margin-top: 20px;">
+        <div class="rule">
+          <div class="rule-num">01</div>
+          <div class="rule-name">The Skinny Fat Fix program (PDF)</div>
+          <div class="rule-desc">The complete system, 17 pages: why you cut first, the mindset, the nutrition rules, the lifting program, cardio, supplements and a daily checklist.</div>
+        </div>
+        <div class="rule">
+          <div class="rule-num">02</div>
+          <div class="rule-name">The Skinny Fat Fix macro calculator</div>
+          <div class="rule-desc">Put in your weight. Get your calories, protein, carbs and fats, plus refeed days, the lean bulk and a two-week check-in that tells you what to change.</div>
+        </div>
+        <div class="rule">
+          <div class="rule-num">03</div>
+          <div class="rule-name">The Skinny Fat Fix workout program builder</div>
+          <div class="rule-desc">Commercial gym, home gym, dumbbells or just bodyweight. Get a program built around the key compound lifts for what you actually have, with a log that tells you when to add weight.</div>
+        </div>
+      </div>
+      <div class="once">
+        <div class="once-price">$49.99<span>one time</span></div>
+        <div class="once-line">Not a subscription. No monthly fee. No renewals.</div>
+        <div class="once-sub">You pay once and it's yours forever. That's it.</div>
       </div>
     </section>
 
@@ -779,18 +805,16 @@
       <div class="buy-card">
         <div class="price-row">
           <span class="price">$49.99</span>
-          <span class="price-note">$49.99 once. Yours forever.</span>
+          <span class="price-note">One time. Not a subscription.</span>
         </div>
         <ul class="includes">
-          <li>The lifting program built for skinny fat physiques</li>
-          <li>The nutrition protocol for fat loss and muscle at once</li>
-          <li>The macro calculation system, done for you</li>
-          <li>The no-BS supplement guide</li>
-          <li>Private community access</li>
+          <li>The Skinny Fat Fix program (PDF)</li>
+          <li>The Skinny Fat Fix macro calculator</li>
+          <li>The Skinny Fat Fix workout program builder</li>
         </ul>
         <a href="https://buy.stripe.com/28E8wPfKVdsmcyj2SO77O02" class="hero-cta buy" data-cta="buy-card">Get Instant Access &mdash; $49.99 <span class="arrow">&rarr;</span></a>
         <p class="cta-guarantee">One-time payment. Instant access. Yours forever.</p>
-        <div class="buy-footnote">Instant access. No subscriptions.</div>
+        <div class="buy-footnote">Pay once. No monthly fee, no renewals, ever.</div>
       </div>
     </section>
   </main>
