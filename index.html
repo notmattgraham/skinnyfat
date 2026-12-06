@@ -585,6 +585,27 @@
     .help-err { color: var(--accent); font-size: 12.5px; margin: 0; text-align: center; }
     .help-done { text-align: center; font-size: 13px; color: var(--ink-soft); }
     .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    /* ===== look-inside teaser (same as /playbook) ===== */
+    .peek-h { font-family: var(--display); font-weight: 800; letter-spacing: -.02em; font-size: clamp(28px,4vw,40px); line-height: 1.05; margin: 14px 0 12px; color: var(--ink); text-align: center; }
+    .peek-lead { font-family: var(--body); font-size: 16px; line-height: 1.6; color: var(--ink-muted); max-width: 620px; margin: 0 auto 36px; text-align: center; }
+    .peek-lead strong { color: var(--ink-soft); font-weight: 600; }
+    .peek-pages { display: grid; grid-template-columns: repeat(3,1fr); gap: 26px; align-items: start; }
+    .peek-pages .pg { position: relative; }
+    .peek-pages .shot { display: block; width: 100%; aspect-ratio: 8.5/11; object-fit: cover; border-radius: 6px; border: 1px solid var(--hairline); background: #faf8f1; box-shadow: 0 18px 40px -16px rgba(40,30,20,.3), 0 2px 8px -2px rgba(40,30,20,.12); transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s; }
+    .peek-pages .pg:nth-child(1) { transform: rotate(-1.4deg); }
+    .peek-pages .pg:nth-child(3) { transform: rotate(1.4deg); }
+    .peek-pages .pg:nth-child(2) { transform: translateY(-14px) scale(1.02); z-index: 2; }
+    .peek-pages .pg:hover .shot { transform: translateY(-6px) rotate(0); box-shadow: 0 28px 54px -18px rgba(40,30,20,.4); }
+    .peek-pages .cap { font-family: var(--display); font-size: 12.5px; font-weight: 600; color: var(--ink-soft); margin-top: 16px; text-align: center; }
+    .peek-pages .cap span { display: block; color: var(--ink-muted); font-weight: 400; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; margin-top: 3px; }
+    .peek-pages .pageno { position: absolute; top: 10px; right: 10px; background: rgba(13,12,10,.82); color: #f3ecde; font-family: var(--display); font-size: 10px; font-weight: 600; letter-spacing: .08em; padding: 3px 8px; border-radius: 20px; z-index: 3; }
+    .peek-note { font-size: 14px; color: var(--ink-muted); margin: 0 0 14px; text-align: center; }
+    .peek-note strong { color: var(--ink-soft); font-weight: 600; }
+    @media (max-width: 720px) {
+      .peek-pages { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 76%; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; margin: 0 -24px; padding: 4px 24px 10px; }
+      .peek-pages .pg { scroll-snap-align: center; }
+      .peek-pages .pg:nth-child(1), .peek-pages .pg:nth-child(2), .peek-pages .pg:nth-child(3) { transform: none; }
+    }
   </style>
 
   <!-- Mouseflow: session recordings + heatmaps -->
@@ -701,41 +722,18 @@
       </div>
     </section>
 
-    <!-- ── WHAT'S INSIDE ── -->
+    <!-- ── LOOK INSIDE ── -->
     <section>
-      <div class="section-label">What's inside</div>
-      <h2 class="inside-h">Everything you need.<br>Nothing you don't.</h2>
-      <p class="lead inside-lead" style="margin-bottom: 36px;">No filler. No five-star meal plans you'll never cook. No advice borrowed from a different body type. The complete system, broken into five parts that work together.</p>
-
-      <div class="rules-list">
-        <div class="rule">
-          <div class="rule-num">01</div>
-          <div class="rule-name">The Lifting Program</div>
-          <div class="rule-desc">Progressive overload built for skinny fat physiques &mdash; it builds muscle where a shirt-off body actually reads: chest, shoulders, back, arms. No wasted movements.</div>
-        </div>
-        <div class="rule">
-          <div class="rule-num">02</div>
-          <div class="rule-name">The Nutrition Protocol</div>
-          <div class="rule-desc">Eating that supports fat loss and muscle growth at the same time. No 1,200-calorie cuts, no starvation, no chicken-and-broccoli prison. Real food, sustainable.</div>
-        </div>
-        <div class="rule">
-          <div class="rule-num">03</div>
-          <div class="rule-name">Macro Calculation System</div>
-          <div class="rule-desc">Plug in your numbers, get exact macro targets calibrated for your body and your phase. The math is done &mdash; you just execute.</div>
-        </div>
-        <div class="rule">
-          <div class="rule-num">04</div>
-          <div class="rule-name">Supplement Guide</div>
-          <div class="rule-desc">What actually works and what's a waste of money. No affiliate bias, no upsells &mdash; the short list that moves the needle and the longer list to skip.</div>
-        </div>
-        <div class="rule">
-          <div class="rule-num">05</div>
-          <div class="rule-name">Community Access</div>
-          <div class="rule-desc">A private group of guys running the same protocol. Accountability, questions answered, real progress shared. Included by default.</div>
-        </div>
+      <div class="section-label">A real look inside</div>
+      <h2 class="peek-h">See the actual pages.</h2>
+      <p class="peek-lead">Not a list of promises. <strong>17 pages of the exact system</strong> &mdash; cut first, the nutrition rules, the lifting program, and the macro calculator. Here's a taste.</p>
+      <div class="peek-pages">
+        <div class="pg"><span class="pageno">p.3</span><img class="shot" src="img/pages/p03.webp" alt="Bulk or cut? You cut first." loading="lazy"><div class="cap">Bulk or cut?<span>The answer, for good</span></div></div>
+        <div class="pg"><span class="pageno">p.8</span><img class="shot" src="img/pages/p08.webp" alt="Your numbers" loading="lazy"><div class="cap">Your numbers<span>Macros, done for you</span></div></div>
+        <div class="pg"><span class="pageno">p.11</span><img class="shot" src="img/pages/p11.webp" alt="The program" loading="lazy"><div class="cap">The program<span>Two days, 45 minutes</span></div></div>
       </div>
-
       <div class="cta-block" style="margin: 40px 0 0;">
+        <p class="peek-note"><strong>17 pages. Zero filler.</strong> The lifting program, the nutrition protocol, a macro calculator, the supplement guide and a daily checklist.</p>
         <a href="https://buy.stripe.com/28E8wPfKVdsmcyj2SO77O02" class="hero-cta buy" data-cta="after-inside">Get Instant Access &mdash; $49.99 <span class="arrow">&rarr;</span></a>
         <p class="cta-guarantee">One-time payment. Instant access. Yours forever.</p>
       </div>
