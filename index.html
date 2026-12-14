@@ -473,9 +473,12 @@
     .stats-row .lbl { font-family: var(--body); font-size: 14px; color: var(--ink-muted); margin-top: 6px; }
     .cta-block { text-align: center; margin: 0 0 48px; }
     .cta-block .hero-cta { margin-top: 0; }
-    .cta-guarantee { font-family: var(--body); font-size: 13px; color: var(--ink-muted); margin-top: 10px; text-align: center; }
+    .cta-guarantee { font-family: var(--body); font-size: 13px; color: var(--ink-soft); margin-top: 10px; text-align: center; max-width: 440px; margin-left: auto; margin-right: auto; }
+    .cta-fine { font-family: var(--body); font-size: 12px; color: var(--ink-faint); margin-top: 4px; text-align: center; }
     .buy-card .cta-guarantee { margin-top: 12px; }
+    .buy-card .cta-guarantee + .cta-fine + .buy-footnote,
     .buy-card .cta-guarantee + .buy-footnote { margin-top: 4px; }
+    .callout-h { font-family: var(--display); font-weight: 700; font-size: clamp(20px, 2.6vw, 25px); letter-spacing: -0.02em; color: var(--ink); line-height: 1.15; margin-bottom: 12px; }
     .stats-note { font-family: var(--body); font-size: 14px; color: var(--ink-muted); max-width: 520px; margin: 20px auto 0; text-align: center; }
     .math-line { font-family: var(--display); font-weight: 700; font-size: clamp(20px, 2.4vw, 26px); letter-spacing: -0.015em; color: var(--ink); text-align: center; line-height: 1.3; margin: 40px 0 24px; }
     .math-line .accent { color: var(--accent); }
@@ -533,7 +536,8 @@
         text-align: center;
       }
       .sticky-buy .hero-cta { margin-top: 0; width: 100%; justify-content: center; padding: 14px 20px; }
-      .sticky-buy .cta-guarantee { margin-top: 5px; font-size: 12px; }
+      .sticky-buy .cta-guarantee { margin-top: 5px; font-size: 11px; max-width: none; }
+      .sticky-buy .cta-fine { font-size: 10px; margin-top: 2px; }
       body { padding-bottom: 96px; }
       .sticky-buy { transition: transform 0.3s ease, visibility 0s; }
       .sticky-buy.is-hidden { transform: translateY(110%); visibility: hidden; transition: transform 0.3s ease, visibility 0s 0.3s; }
@@ -668,7 +672,8 @@
         <strong>The Skinny Fat Fix</strong> is a complete recomp system &mdash; built by a former skinny fat guy who lived in that body for years and found the way out. Everything that worked, in one place.
       </p>
       <a href="https://buy.stripe.com/28E8wPfKVdsmcyj2SO77O02" class="hero-cta buy" data-cta="hero">Get Instant Access &mdash; $49.99 <span class="arrow">&rarr;</span></a>
-      <p class="cta-guarantee">One-time payment. Instant access. Yours forever.</p>
+      <p class="cta-guarantee">Do-the-work guarantee: follow it for 30 days, use the daily checklist, and if it's not worth it, full refund.</p>
+      <p class="cta-fine">One-time payment. Instant access. Yours forever.</p>
 
       <div class="stats-row">
         <div><div class="num">33<span class="accent">lbs</span></div><div class="lbl">Personally lost</div></div>
@@ -720,7 +725,8 @@
 
       <div class="cta-block">
         <a href="https://buy.stripe.com/28E8wPfKVdsmcyj2SO77O02" class="hero-cta buy" data-cta="after-story">Get Instant Access &mdash; $49.99 <span class="arrow">&rarr;</span></a>
-        <p class="cta-guarantee">One-time payment. Instant access. Yours forever.</p>
+        <p class="cta-guarantee">Do-the-work guarantee: follow it for 30 days, use the daily checklist, and if it's not worth it, full refund.</p>
+        <p class="cta-fine">One-time payment. Instant access. Yours forever.</p>
       </div>
     </section>
 
@@ -741,6 +747,16 @@
       </div>
     </section>
 
+    <!-- ===== NEW YEAR BONUS (remove this whole section, comment to comment, after 11:59 PM ET on 2026-12-31) ===== -->
+    <section>
+      <div class="callout">
+        <span class="callout-tag">January 8</span>
+        <h3 class="callout-h">New Year bonus (through 11:59 PM ET on December 31)</h3>
+        <p>Buy the Skinny Fat Fix by 11:59 PM ET on December 31, 2026, and you're invited to a live Q&amp;A I'll host in The Locker Room, the private community that comes with the program. Friday, January 8 at 8:00 PM ET. Bring your questions on the program, the calculator, or how to start. I'll be there live.</p>
+      </div>
+    </section>
+    <!-- ===== END NEW YEAR BONUS ===== -->
+
     <!-- ── LOOK INSIDE ── -->
     <section>
       <div class="section-label">A real look inside</div>
@@ -754,7 +770,8 @@
       <div class="cta-block" style="margin: 40px 0 0;">
         <p class="peek-note"><strong>18 pages. Zero filler.</strong> The lifting program, the nutrition protocol, a macro calculator, the supplement guide and a daily checklist.</p>
         <a href="https://buy.stripe.com/28E8wPfKVdsmcyj2SO77O02" class="hero-cta buy" data-cta="after-inside">Get Instant Access &mdash; $49.99 <span class="arrow">&rarr;</span></a>
-        <p class="cta-guarantee">One-time payment. Instant access. Yours forever.</p>
+        <p class="cta-guarantee">Do-the-work guarantee: follow it for 30 days, use the daily checklist, and if it's not worth it, full refund.</p>
+        <p class="cta-fine">One-time payment. Instant access. Yours forever.</p>
       </div>
     </section>
 
@@ -782,6 +799,16 @@
           <summary>What exactly do I get? <span class="faq-icon" aria-hidden="true">+</span></summary>
           <p>The lifting program, the nutrition protocol, the macro system, the supplement guide, and community access. One-time payment, instant access, yours forever. Questions first? Email <a href="mailto:admin@notmattgraham.com">admin@notmattgraham.com</a>.</p>
         </details>
+        <!-- ===== NEW YEAR BONUS FAQ (remove this one details block after 11:59 PM ET on 2026-12-31) ===== -->
+        <details>
+          <summary>What's the New Year bonus? <span class="faq-icon" aria-hidden="true">+</span></summary>
+          <p>Buy by 11:59 PM ET on December 31, 2026, and you're in for a live Q&amp;A I'll host in The Locker Room, the private community that comes with the program, on Friday, January 8 at 8:00 PM ET. It's included with the program. No extra fee.</p>
+        </details>
+        <!-- ===== END NEW YEAR BONUS FAQ ===== -->
+        <details>
+          <summary>What if it doesn't work for me? <span class="faq-icon" aria-hidden="true">+</span></summary>
+          <p>Follow the program for 30 days and use the daily checklist. If you do the work and you still don't think it's worth it, email me at <a href="mailto:admin@notmattgraham.com">admin@notmattgraham.com</a> within 45 days of purchase and I'll refund you in full.</p>
+        </details>
       </div>
     </section>
 
@@ -792,8 +819,8 @@
         Instant access. Start the protocol today and stop wondering whether you should bulk or cut.
       </p>
       <div class="guarantee">
-        <div class="guarantee-headline">This isn't theory.</div>
-        <p>It's the exact system I used to go from skinny fat to lean &mdash; no crash dieting, no endless bulk, no living in the gym. Everything that worked, nothing that didn't.</p>
+        <div class="guarantee-headline">Do-the-work guarantee</div>
+        <p>Follow the Skinny Fat Fix for 30 days and use the daily checklist. If you do the work and you still don't think the system is worth it, email <a href="mailto:admin@notmattgraham.com">admin@notmattgraham.com</a> within 45 days of purchase and I'll refund you in full.</p>
       </div>
       <div class="buy-card">
         <div class="price-row">
@@ -807,7 +834,8 @@
           <li>Private community</li>
         </ul>
         <a href="https://buy.stripe.com/28E8wPfKVdsmcyj2SO77O02" class="hero-cta buy" data-cta="buy-card">Get Instant Access &mdash; $49.99 <span class="arrow">&rarr;</span></a>
-        <p class="cta-guarantee">One-time payment. Instant access. Yours forever.</p>
+        <p class="cta-guarantee">Do-the-work guarantee: follow it for 30 days, use the daily checklist, and if it's not worth it, full refund.</p>
+        <p class="cta-fine">One-time payment. Instant access. Yours forever.</p>
         <div class="buy-footnote">Pay once. No monthly fee, no renewals, ever.</div>
       </div>
     </section>
@@ -827,7 +855,8 @@
 <!-- ── STICKY BUY BAR (shown under 768px only, via CSS) ── -->
 <div class="sticky-buy">
   <a href="https://buy.stripe.com/28E8wPfKVdsmcyj2SO77O02" class="hero-cta buy" data-cta="sticky-mobile">Get Instant Access &mdash; $49.99</a>
-  <p class="cta-guarantee">One-time payment. Instant access. Yours forever.</p>
+  <p class="cta-guarantee">Do-the-work guarantee: follow it for 30 days, use the daily checklist, and if it's not worth it, full refund.</p>
+  <p class="cta-fine">One-time payment. Instant access. Yours forever.</p>
 </div>
 
 <script>
